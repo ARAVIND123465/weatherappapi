@@ -1,0 +1,261 @@
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Margarine&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Satisfy&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    font-family: "Roboto", sans-serif; 
+    color: white;
+    font-weight: 600;
+    box-sizing: border-box; 
+}
+
+/* Background Image Styling */
+body {
+    overflow: hidden;
+    background-image: url('back.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Optional: Add overlay for better readability */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+/* Canvas animation over background */
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2; /* Above background and overlay */
+    opacity: 0.7;
+    pointer-events: none; /* Allow clicks to pass through */
+}
+
+/* Main Container Styling */
+.main-container{
+    width: 350px;
+    height: auto;
+    z-index: 10; /* Above canvas and overlay */
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.15),
+        rgba(255,255,255,0.15)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    border-radius: 12px;
+    backdrop-filter: blur(20px); 
+    padding: 20px;
+    position: relative;
+}
+
+/* Rest of your previous CSS */
+.input-container{
+    position: relative;
+    margin-bottom: 25px;
+    margin-top: 15px; 
+}
+
+.city-input{
+    width: 97%; 
+    border-radius: 99px;
+    border: 3px solid transparent;
+    background: rgba(255,255,255,0.05); 
+    font-weight: 500;
+    padding: 12px 20px; 
+    padding-right: 50px; 
+    color: white;
+    backdrop-filter: blur(10px);
+    outline: none;
+    transition: all 0.3s ease; 
+}
+
+.city-input:focus{
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255,255,255,0.1);
+}
+
+.city-input::placeholder{
+    color: rgb(250, 249, 249);
+    opacity: 0.8;
+}
+
+.search-btn{
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    display: flex;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+.search-btn:hover {
+    opacity: 1;
+}
+
+.weather-info{
+    display: flex;
+    flex-direction: column;
+    gap: 30px; 
+}
+
+.location-date-container{
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+}
+
+.location{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1.2em;
+}
+
+.weather-summary-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.weather-summary-info{ 
+    text-align:end;
+}
+
+.temp-txt{
+    font-size: 4em;
+    font-weight: 700;
+    margin-bottom: -10px; 
+}
+
+.condition-txt{
+    font-size: 1.4em;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.regular-txt{
+    font-weight: 400;
+}
+
+.weather-details-container {
+    display: flex;
+    justify-content: space-around; 
+    margin-top: 10px;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.condition-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px; 
+}
+
+.condition-item .material-symbols-outlined {
+    font-size: 32px; 
+    opacity: 0.8;
+}
+
+.condition-item-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.humidity-value-txt,
+.wind-value-txt {
+    font-size: 1.2em; 
+    font-weight: 600;
+}
+
+.forecast-item-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding: 10px 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.forecast-item-container::-webkit-scrollbar { display: none; }
+
+.forecast-item {
+    min-width: 70px;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+    gap: 6px;
+    padding: 10px 5px; 
+    border-radius: 12px;
+    transition: transform 0.2s ease, background 0.3s ease;
+    scroll-snap-align: start;
+}
+.forecast-item:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.forecast-item-img{
+    width: 35px;
+    height: 35px;
+}
+
+.forecast-item-temp {
+    font-size: 1.1em;
+    font-weight: 700;
+}
+
+.message-img{
+    height: 180px;
+    width: fit-content;
+}
+
+.section-message{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25%;
+}
+.section-message img{
+    height: 180px;
+    width: fit-content;
+}
+
+@media (max-width: 500px) {
+    .main-container { width: 90%; padding: 15px; }
+    h1 { text-align: center; font-size: 1.8em; }
+    .weather-summary-container { flex-direction: column; gap: 10px; }
+    .weather-summary-image { width: 100px; height: 100px; }
+    .temp-txt { font-size: 3em; }
+    .location-date-container { flex-direction: column; align-items: center; gap: 5px; }
+}
